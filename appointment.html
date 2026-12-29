@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Appointment Dashboard — your bookings, staff &amp; follow-ups in one place</title>
+<style>:root{--acc:#38bdf8;--acc2:#0284c7}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#070b14;color:#eef2ff}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,#0d1526,#090f1d);border-right:1px solid #1c2942;padding:24px 18px;position:sticky;top:0;height:100vh}
+.logo{font-size:21px;font-weight:900;letter-spacing:-.4px;line-height:1.15}.logo span{color:var(--acc)}.tag{color:#8ea0bf;font-size:12px;margin:6px 0 26px;line-height:1.5}
+.nav div{padding:11px 12px;border-radius:11px;color:#aebbd2;margin:4px 0;font-size:14px}.nav .on{background:#16233d;color:#fff;font-weight:700}
+.sidecard{margin-top:26px;background:linear-gradient(135deg,#14202e,#101c2e);border:1px solid #2a3a59;border-radius:16px;padding:16px}
+.sidecard b{color:var(--acc)}.sidecard p{color:#b7c3d9;font-size:12.5px;line-height:1.55}
+main{padding:26px 30px 40px;max-width:1440px;width:100%;margin:auto}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+h1{margin:0;font-size:29px;letter-spacing:-.7px}.sub{color:#93a4c2;margin-top:6px;font-size:14px;line-height:1.55;max-width:760px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid #2a3a59;background:#101a2e;color:#eef2ff;padding:10px 14px;border-radius:11px;cursor:pointer;font-weight:650}
+.btn.primary{background:var(--acc);color:#101408;border-color:var(--acc)}.badge{display:inline-block;background:#16233d;color:var(--acc);border:1px solid #2a3a59;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;vertical-align:middle;margin-left:8px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}
+.card{background:linear-gradient(160deg,#101a2e,#0b1322);border:1px solid #1e2c47;border-radius:18px;padding:18px;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.kpi .label{color:#8ea0bf;font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+.kpi .val{font-size:31px;font-weight:900;margin:8px 0 4px;letter-spacing:-.6px}.kpi .note{font-size:13px;color:#aebbd2}.up{color:var(--acc);font-weight:800}.warn{color:#fbbf24;font-weight:800}.bad{color:#fb7185;font-weight:800}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+h2{font-size:17px;margin:0 0 4px}.hint{color:#8ea0bf;font-size:12.5px;margin-bottom:14px;line-height:1.5}
+.bar-row{display:grid;grid-template-columns:110px 1fr 92px;gap:10px;align-items:center;margin:11px 0;font-size:13px;color:#c4cfe2}
+.track{height:12px;background:#17243d;border-radius:999px;overflow:hidden}.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.donutwrap{display:flex;gap:18px;align-items:center}.legend{font-size:13.5px;line-height:2;color:#c4cfe2}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.alert{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #1b2942}.alert:last-child{border:0}
+.alert b{font-size:14px}.alert small{display:block;color:#8ea0bf;margin-top:3px;line-height:1.45}.pill{height:fit-content;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap}
+.p-red{background:#3b1220;color:#fda4af}.p-amber{background:#33240a;color:#fcd34d}.p-green{background:#162a1c;color:#86efac}.p-blue{background:#12283b;color:#7dd3fc}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}input,select{background:#0a1220;border:1px solid #263653;color:#eef2ff;border-radius:11px;padding:10px 12px;font-size:14px}
+input{flex:1;min-width:210px}table{width:100%;border-collapse:collapse;font-size:13.5px}th{color:#8ea0bf;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:10px 8px;border-bottom:1px solid #223353}
+td{padding:11px 8px;border-bottom:1px solid #16233d;color:#dbe4f5}.avatar{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#22365a;font-weight:900;font-size:11px;margin-right:8px;color:var(--acc)}
+.progress{width:92px;height:7px;background:#17243d;border-radius:99px;overflow:hidden;display:inline-block;vertical-align:middle;margin-right:7px}.progress i{display:block;height:100%;background:var(--acc)}
+.reports{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.report{background:#0a1220;border:1px solid #1e2c47;border-radius:14px;padding:14px}.report b{font-size:13.5px}.report p{color:#8ea0bf;font-size:12.5px;line-height:1.55;margin:6px 0 0}
+.foot{color:#71839f;font-size:12px;margin-top:18px;line-height:1.6}
+@media(max-width:980px){.app{grid-template-columns:1fr}.side{display:none}.kpis{grid-template-columns:1fr 1fr}.grid,.grid2{grid-template-columns:1fr}.reports{grid-template-columns:1fr 1fr}main{padding:20px 16px}}
+@media(max-width:560px){.kpis,.reports{grid-template-columns:1fr}table{font-size:12px}}
+</style></head><body>
+<div class="app">
+<aside class="side"><div class="logo">YOUR <span>BUSINESS</span></div><div class="tag">We can build this for your business, exactly the way you want.</div>
+<div class="nav"><div class="on">◈ Overview</div><div class="">◉ Bookings</div><div class="">◷ Today's schedule</div><div class="">★ Staff</div><div class="">↻ Follow-ups</div><div class="">₹ Payments</div></div>
+<div class="sidecard"><b>No empty slots</b><p>Follow-ups due and no-shows are flagged daily, so cancelled time gets refilled instead of wasted.</p></div></aside>
+<main>
+<div class="top"><div><h1>Appointment Dashboard — your bookings, staff &amp; follow-ups in one place <span class="badge">DEMO DATA</span></h1>
+<div class="sub">Today's bookings, expected revenue, staff-wise load, no-shows and follow-ups due — your whole day, planned on one screen.<br><b style="color:var(--acc)">We can build this for your business, exactly the way you want.</b></div></div>
+<div class="btns"><button class="btn" onclick="downloadCSV()">↓ Sample CSV</button>
+<label class="btn primary">↑ Import CSV<input id="file" type="file" accept=".csv" hidden></label></div></div>
+
+<section class="kpis"><div class="card kpi"><div class="label">Appointments today</div><div class="val" id="k0">—</div><div class="note" id="kn0"></div></div><div class="card kpi"><div class="label">Expected revenue today</div><div class="val" id="k1">—</div><div class="note" id="kn1"></div></div><div class="card kpi"><div class="label">Follow-ups due</div><div class="val" id="k2">—</div><div class="note" id="kn2"></div></div><div class="card kpi"><div class="label">Completion rate</div><div class="val" id="k3">—</div><div class="note" id="kn3"></div></div></section>
+
+<section class="grid">
+<div class="card"><h2>Bookings by service</h2><div class="hint">Which service gets booked most — updates with your CSV</div><div id="chart1"></div></div>
+<div class="card"><h2>Booking status</h2><div class="hint">Booked vs completed vs no-show vs cancelled</div>
+<div class="donutwrap"><svg width="150" height="150" viewBox="0 0 42 42" id="donut"></svg><div class="legend" id="legend"></div></div></div>
+</section>
+
+<section class="grid2">
+<div class="card"><h2>⚠ Follow-ups due</h2><div class="hint">Clients waiting for your call — most overdue first</div><div id="list1"></div></div>
+<div class="card"><h2>Staff load today</h2><div class="hint">Bookings each staff member handles today</div><div id="chart3"></div>
+<h2 style="margin-top:20px">No-shows &amp; cancellations</h2><div class="hint">Slots lost — refill them from the follow-up list</div><div id="list3"></div></div>
+</section>
+
+<section class="card" style="margin-top:16px"><h2>All bookings</h2><div class="hint">Search, or filter by service/status. Import your CSV and the whole dashboard updates.</div>
+<div class="toolbar"><input id="q" placeholder="Search client or staff…"><select id="f0"><option value="">All services</option><option>Consultation</option><option>Premium Session</option><option>Regular Session</option><option>Follow-up Visit</option><option>Home Visit</option></select><select id="f1"><option value="">All statuses</option><option>Booked</option><option>Completed</option><option>No-show</option><option>Cancelled</option></select></div>
+<div style="overflow:auto"><table><thead><tr><th>Client</th><th>Service</th><th>Staff</th><th>Date</th><th>Time</th><th>Amount</th><th>Paid</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+
+<section class="card" style="margin-top:16px"><h2>Reports this dashboard gives you</h2>
+<div class="hint">Every report below is calculated from your own data — import your CSV and the figures change with it.</div>
+<div class="reports" id="reports"></div></section>
+
+<p class="foot">Offline demo with sample data — no server, no monthly software fees. Your version will carry your business name, your sections and your real data, built exactly the way you want. CSV columns: client, service, staff, date, time, amount, paid, status, followUpInDays.</p>
+</main></div>
+<script>
+const FIELDS=[{"k": "client", "t": "text"}, {"k": "service", "t": "text"}, {"k": "staff", "t": "text"}, {"k": "date", "t": "date"}, {"k": "time", "t": "text"}, {"k": "amount", "t": "num"}, {"k": "paid", "t": "num"}, {"k": "status", "t": "text"}, {"k": "followUpInDays", "t": "num"}];
+const CSV_NAME="appointments-sample.csv";
+const REPORTS=[["Today's schedule report", "Every booking for today, time-wise, with staff and amount."], ["Expected revenue report", "Money expected today and this week from booked appointments."], ["Bookings by service", "Which service is booked most, so you push the right offer."], ["Staff load report", "Bookings per staff member \u2014 who is overloaded, who is free."], ["No-show report", "Who did not turn up, and how many slots were lost."], ["Cancellation report", "Cancelled bookings, to refill those slots from follow-ups."], ["Follow-ups due report", "Clients whose follow-up date has come, most overdue first."], ["Completion rate report", "Completed vs total bookings \u2014 how reliable your bookings are."], ["Pending payment report", "Bookings where amount is still unpaid after the visit."]];
+
+const day=864e5,today=new Date();today.setHours(0,0,0,0);
+const dstr=n=>{const x=new Date(today.getTime()+n*day);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const daysTo=s=>{const[y,mo,da]=String(s).split('-').map(Number);return Math.round((new Date(y,(mo||1)-1,da||1)-today)/day)};
+const fmtDate=s=>{const[y,mo,da]=String(s).split('-').map(Number);return new Date(y,(mo||1)-1,da||1).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const sum=(arr,f)=>arr.reduce((s,x)=>s+f(x),0);
+const groupSum=(arr,key,f)=>{const o={};arr.forEach(x=>{o[x[key]]=(o[x[key]]||0)+f(x)});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+function bars(el,pairs,fmt){const max=Math.max(...pairs.map(p=>p[1]),1);
+ el.innerHTML=pairs.map(p=>`<div class="bar-row"><span>${esc(p[0])}</span><div class="track"><div class="fill" style="width:${Math.max(0,p[1])/max*100}%"></div></div><b>${fmt(p[1])}</b></div>`).join('')||"<p class='hint'>No data yet.</p>"}
+function donut(el,legendEl,pairs,centerLabel){const cols=['#a3e635','#38bdf8','#f59e0b','#f472b6','#a78bfa','#34d399'];
+ const tot=sum(pairs,p=>p[1])||1;let off=25;
+ el.innerHTML=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="#17243d" stroke-width="5"/>`+pairs.map((p,i)=>{
+  const pct=p[1]/tot*100,s=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="${cols[i%6]}" stroke-width="5" stroke-dasharray="${pct} ${100-pct}" stroke-dashoffset="${off}"/>`;off-=pct;return s}).join('')
+  +`<text x="21" y="20" text-anchor="middle" fill="#fff" font-size="7" font-weight="900">${tot}</text><text x="21" y="25" text-anchor="middle" fill="#8ea0bf" font-size="3.2">${centerLabel}</text>`;
+ legendEl.innerHTML=pairs.map((p,i)=>`<div><span class="dot" style="background:${cols[i%6]}"></span>${esc(p[0])} — <b>${p[1]}</b></div>`).join('')}
+function alertList(el,items){el.innerHTML=items.map(a=>`<div class="alert"><div><b>${esc(a[0])}</b><small>${esc(a[1])}</small></div><span class="pill ${a[3]}">${esc(a[2])}</span></div>`).join('')||"<p class='hint'>Nothing needs attention.</p>"}
+const ini=n=>esc(String(n).split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase());
+function parseCSV(t){const rows=[];let row=[],cur='',q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}
+  else if(c=='"')q=true;else if(c==','){row.push(cur);cur=''}
+  else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(cur);cur='';if(row.some(x=>x.trim()))rows.push(row);row=[]}
+  else cur+=c}
+ row.push(cur);if(row.some(x=>x.trim()))rows.push(row);return rows}
+const csvCell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function downloadCSV(){const csv=FIELDS.map(f=>f.k).join(',')+'\n'+DATA.map(r=>FIELDS.map(f=>csvCell(r[f.k])).join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=CSV_NAME;a.click()}
+document.getElementById('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ const rows=parseCSV((await f.text()).trim());
+ if(rows.length<2){alert('No data rows found in this CSV.');return}
+ const keys=rows[0].map(x=>x.trim());
+ DATA=rows.slice(1).map(v=>{const o={};keys.forEach((k,i)=>o[k]=(v[i]||'').trim());
+  const r={};FIELDS.forEach(fd=>{let val=o[fd.k];
+   if(fd.t=='num')val=+val||0;else if(fd.t=='date')val=val||dstr(30);else val=val||fd.def||'—';
+   if(fd.k=='attendance'||fd.k=='testScore')val=Math.min(100,Math.max(0,val));
+   r[fd.k]=val});return r});
+ render();alert(DATA.length+' rows imported — the whole dashboard has updated ✓')};
+document.getElementById('reports').innerHTML=REPORTS.map(r=>`<div class="report"><b>${esc(r[0])}</b><p>${esc(r[1])}</p></div>`).join('');
+
+let DATA=[
+["Aarav Sharma","Consultation","Rohit",0,"10:00 AM",800,800,"Completed",14],["Simran Kaur","Premium Session","Priya",0,"11:00 AM",2500,1000,"Booked",7],
+["Manav Gupta","Regular Session","Aman",0,"12:30 PM",1200,0,"Booked",10],["Harpreet Singh","Follow-up Visit","Rohit",0,"2:00 PM",500,500,"Completed",21],
+["Ananya Verma","Premium Session","Priya",0,"3:30 PM",2500,2500,"Booked",7],["Kunal Mehta","Regular Session","Aman",0,"5:00 PM",1200,0,"No-show",1],
+["Navdeep Gill","Home Visit","Vikram",0,"6:30 PM",1800,500,"Booked",14],["Riya Kapoor","Consultation","Priya",1,"10:30 AM",800,0,"Booked",-2],
+["Sahil Khan","Regular Session","Aman",1,"12:00 PM",1200,600,"Booked",5],["Jasleen Kaur","Premium Session","Priya",1,"4:00 PM",2500,0,"Booked",-5],
+["Rohan Bedi","Follow-up Visit","Rohit",-1,"11:00 AM",500,500,"Completed",-1],["Ishita Jain","Consultation","Priya",-1,"1:00 PM",800,800,"Completed",12],
+["Gurman Singh","Premium Session","Vikram",-1,"3:00 PM",2500,2500,"Completed",9],["Neha Arora","Regular Session","Aman",-2,"12:30 PM",1200,0,"Cancelled",0],
+["Aditya Rao","Home Visit","Vikram",2,"9:00 AM",1800,0,"Booked",-3],["Prabhjot Kaur","Premium Session","Priya",2,"11:30 AM",2500,1000,"Booked",6],
+["Varun Malhotra","Regular Session","Aman",-3,"5:30 PM",1200,0,"No-show",-6],["Tanvi Shah","Consultation","Priya",3,"10:00 AM",800,0,"Booked",4],
+["Balraj Singh","Follow-up Visit","Rohit",-2,"2:30 PM",500,0,"Completed",-4],["Mehak Gupta","Premium Session","Priya",3,"1:00 PM",2500,1500,"Booked",8],
+["Arshdeep Singh","Regular Session","Aman",4,"12:00 PM",1200,0,"Booked",11],["Kavya Nair","Home Visit","Vikram",-4,"6:00 PM",1800,1800,"Completed",15],
+["Deepak Yadav","Consultation","Rohit",5,"10:30 AM",800,0,"Booked",-8],["Sana Sheikh","Regular Session","Aman",-5,"4:30 PM",1200,1200,"Completed",3]
+].map(a=>({client:a[0],service:a[1],staff:a[2],date:dstr(a[3]),time:a[4],amount:a[5],paid:a[6],status:a[7],followUpInDays:a[8]}));
+
+const pillOf=s=>({'Booked':'p-blue','Completed':'p-green','No-show':'p-red','Cancelled':'p-amber'}[s]||'p-blue');
+function render(){
+ const todayRows=DATA.filter(r=>daysTo(r.date)===0);
+ const due=DATA.filter(r=>r.followUpInDays<=0);
+ const done=DATA.filter(r=>r.status==='Completed').length;
+ const finished=DATA.filter(r=>['Completed','No-show','Cancelled'].includes(r.status)).length;
+ k0.textContent=todayRows.length;kn0.innerHTML='<span class="up">'+todayRows.filter(r=>r.status==='Completed').length+'</span> already completed';
+ k1.textContent=inr(sum(todayRows.filter(r=>r.status!=='Cancelled'&&r.status!=='No-show'),r=>r.amount));
+ kn1.textContent=inr(sum(todayRows,r=>r.paid))+' already collected';
+ k2.textContent=due.length;kn2.innerHTML='<span class="bad">Call today</span> — list below';
+ k3.textContent=(finished?Math.round(done/finished*100):0)+'%';kn3.textContent=done+' of '+finished+' finished bookings completed';
+ bars(chart1,groupSum(DATA,'service',()=>1),v=>v+' bookings');
+ donut(document.getElementById('donut'),legend,groupSum(DATA,'status',()=>1),'bookings');
+ alertList(list1,[...due].sort((a,b)=>a.followUpInDays-b.followUpInDays).slice(0,6)
+  .map(r=>[r.client,r.service+' • '+r.staff,r.followUpInDays===0?'Due today':Math.abs(r.followUpInDays)+' days overdue','p-red']));
+ bars(chart3,groupSum(todayRows,'staff',()=>1),v=>v+' today');
+ alertList(list3,DATA.filter(r=>r.status==='No-show'||r.status==='Cancelled').slice(0,4)
+  .map(r=>[r.client,r.service+' • '+fmtDate(r.date)+' '+r.time,r.status,pillOf(r.status)]));
+ drawRows();}
+function drawRows(){const qv=q.value.toLowerCase(),sf=f0.value,st=f1.value;
+ rows.innerHTML=DATA.filter(r=>(r.client+' '+r.staff).toLowerCase().includes(qv)&&(!sf||r.service===sf)&&(!st||r.status===st))
+ .sort((a,b)=>daysTo(a.date)-daysTo(b.date)).map(r=>
+  `<tr><td><span class="avatar">${ini(r.client)}</span><b>${esc(r.client)}</b></td><td>${esc(r.service)}</td><td>${esc(r.staff)}</td>
+  <td>${fmtDate(r.date)}</td><td>${esc(r.time)}</td><td>${inr(r.amount)}</td>
+  <td>${r.paid< r.amount?'<span class="warn">'+inr(r.paid)+'</span>':inr(r.paid)}</td>
+  <td><span class="pill ${pillOf(r.status)}">${esc(r.status)}</span></td></tr>`).join('')||'<tr><td colspan="8">No bookings match.</td></tr>'}
+q.oninput=f0.onchange=f1.onchange=drawRows;
+
+render();
+</script></body></html>
